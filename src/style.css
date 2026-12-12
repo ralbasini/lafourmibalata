@@ -263,3 +263,6 @@ p.eyebrow, .site-header .brand-name, footer .brand-name, .service-card, .mini-pa
 }
 @media (max-width: 767px) { .todo-panel li:last-child { border-bottom: 0; } }
 .todo-panel li, .todo-panel li:nth-last-child(-n+2), .todo-panel li:last-child { border-bottom: 0; }
+.hero-bg p.eyebrow { background: #fff; }
+.logo-panel { background: #fff; }
+.logo-caption { background: var(--yellow); }
