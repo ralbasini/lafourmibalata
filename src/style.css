@@ -244,3 +244,8 @@ footer p { font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 400; font
 /* Keep the panel fill from bleeding under the outline (it showed as a light line against the shadow on tilted panels) */
 .service-card, .mini-panel, .card, .contact-card, #offer-form, .logo-panel, .gallery-frame, .contact-card > div, .btn, p.eyebrow,
 .site-header .brand-name, footer .brand-name { background-clip: padding-box; }
+
+/* Smooth the edges of tilted elements (rotated borders looked jagged) */
+p.eyebrow, .site-header .brand-name, footer .brand-name, .service-card, .mini-panel, .contact-card, .contact-card > div, #offer-form, .logo-panel, .gallery-frame {
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; outline: 1px solid transparent; transform-style: flat;
+}
