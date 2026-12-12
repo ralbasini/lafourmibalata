@@ -266,3 +266,6 @@ p.eyebrow, .site-header .brand-name, footer .brand-name, .service-card, .mini-pa
 .hero-bg p.eyebrow { background: #fff; }
 .logo-panel { background: #fff; }
 .logo-caption { background: var(--yellow); }
+.hero-bg .btn:nth-child(odd) { rotate: -1.2deg; }
+.hero-bg .btn:nth-child(even) { rotate: 1.2deg; }
+.btn { backface-visibility: hidden; -webkit-backface-visibility: hidden; outline: 1px solid transparent; }
