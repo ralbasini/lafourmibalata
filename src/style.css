@@ -241,19 +241,16 @@ footer p:first-child { display: block; background: none; border: 0; box-shadow: 
 footer .brand-name { margin-bottom: 1.25rem; }
 footer p { font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 400; font-size: 1.2rem; letter-spacing: 0; line-height: 1.55; color: #E4EEF2; }
 
-/* Keep the panel fill from bleeding under the outline (it showed as a light line against the shadow on tilted panels) */
-.service-card, .mini-panel, .card, .contact-card, #offer-form, .logo-panel, .gallery-frame, .contact-card > div, .btn, p.eyebrow,
-.site-header .brand-name, footer .brand-name { background-clip: padding-box; }
 
 /* Smooth the edges of tilted elements (rotated borders looked jagged) */
 p.eyebrow, .site-header .brand-name, footer .brand-name, .service-card, .mini-panel, .contact-card, .contact-card > div, #offer-form, .logo-panel, .gallery-frame {
-  backface-visibility: hidden; -webkit-backface-visibility: hidden; outline: 1px solid transparent; transform-style: flat;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: flat;
 }
 
 /* "Pourquoi nous choisir ?" as one to-do list panel */
 .todo-panel { position: relative; list-style: none; margin: 0; padding: 1.5rem 2rem; display: grid; gap: 0 3rem;
   background: radial-gradient(circle, rgba(11,44,57,.10) 1.4px, transparent 1.8px) 0 0 / 10px 10px, #C9F2E1;
-  border: 4px solid var(--navy); box-shadow: var(--sh-8); background-clip: padding-box; }
+  border: 4px solid var(--navy); box-shadow: var(--sh-8); }
 .todo-panel li { display: flex; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 3px dashed var(--navy); }
 .todo-box { flex: none; width: 2.25rem; height: 2.25rem; display: flex; align-items: center; justify-content: center; background: #fff; border: 3px solid var(--navy);
   font-family: 'Bangers', cursive; font-size: 1.7rem; line-height: 1; color: #108268; }
@@ -268,7 +265,7 @@ p.eyebrow, .site-header .brand-name, footer .brand-name, .service-card, .mini-pa
 .logo-caption { background: var(--yellow); }
 .hero-bg .btn:nth-child(odd) { rotate: -1.2deg; }
 .hero-bg .btn:nth-child(even) { rotate: 1.2deg; }
-.btn { backface-visibility: hidden; -webkit-backface-visibility: hidden; outline: 1px solid transparent; }
+.btn { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
 /* Mobile: the white text block fills the panel (no outer margin left, right, bottom) */
 @media (max-width: 767px) {
@@ -280,3 +277,20 @@ p.eyebrow, .site-header .brand-name, footer .brand-name, .service-card, .mini-pa
 /* Caption boxes in the service panels: inked top edge (a second paragraph continues the same box) */
 .service-card p { border-top: 3px solid var(--navy); }
 .service-card p + p { border-top: 0; }
+
+
+/* Anti-aliasing seams: every inked box paints its fill clipped to the padding box on top of a navy layer that
+   fills the whole border box, so no light hairline can appear between the fill, the outline and the shadow. */
+:root { --dots-sm: radial-gradient(circle, rgba(11,44,57,.09) 1.2px, transparent 1.6px) 0 0 / 9px 9px padding-box;
+        --dots: radial-gradient(circle, rgba(11,44,57,.10) 1.4px, transparent 1.8px) 0 0 / 10px 10px padding-box; }
+.service-card { background: var(--dots-sm), linear-gradient(var(--tint), var(--tint)) padding-box, var(--navy) border-box; }
+#offer-form { background: var(--dots), linear-gradient(#C9F2E1, #C9F2E1) padding-box, var(--navy) border-box; }
+.todo-panel { background: var(--dots), linear-gradient(#C9F2E1, #C9F2E1) padding-box, var(--navy) border-box; }
+.contact-card { background: var(--dots), linear-gradient(#CDE6FF, #CDE6FF) padding-box, var(--navy) border-box; }
+.logo-panel, .gallery-frame, .contact-card > div, .todo-box { background: linear-gradient(#fff, #fff) padding-box, var(--navy) border-box; }
+.btn-primary { background: linear-gradient(#108268, #108268) padding-box, var(--navy) border-box; }
+.btn-secondary { background: linear-gradient(#fff, #fff) padding-box, var(--navy) border-box; }
+.btn-secondary:hover { background: linear-gradient(var(--yellow), var(--yellow)) padding-box, var(--navy) border-box; }
+p.eyebrow { background: linear-gradient(var(--yellow), var(--yellow)) padding-box, var(--navy) border-box; }
+.hero-bg p.eyebrow { background: linear-gradient(#fff, #fff) padding-box, var(--navy) border-box; }
+.site-header .brand-name, footer .brand-name { background: linear-gradient(#69B9DD, #69B9DD) padding-box, var(--navy) border-box; }
