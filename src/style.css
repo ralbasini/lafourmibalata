@@ -294,3 +294,4 @@ p.eyebrow, .site-header .brand-name, footer .brand-name, .service-card, .mini-pa
 p.eyebrow { background: linear-gradient(var(--yellow), var(--yellow)) padding-box, var(--navy) border-box; }
 .hero-bg p.eyebrow { background: linear-gradient(#fff, #fff) padding-box, var(--navy) border-box; }
 .site-header .brand-name, footer .brand-name { background: linear-gradient(#69B9DD, #69B9DD) padding-box, var(--navy) border-box; }
+.logo-panel { background: linear-gradient(#69B9DD, #69B9DD) padding-box, var(--navy) border-box; }
