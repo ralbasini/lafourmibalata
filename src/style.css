@@ -269,3 +269,14 @@ p.eyebrow, .site-header .brand-name, footer .brand-name, .service-card, .mini-pa
 .hero-bg .btn:nth-child(odd) { rotate: -1.2deg; }
 .hero-bg .btn:nth-child(even) { rotate: 1.2deg; }
 .btn { backface-visibility: hidden; -webkit-backface-visibility: hidden; outline: 1px solid transparent; }
+
+/* Mobile: the white text block fills the panel (no outer margin left, right, bottom) */
+@media (max-width: 767px) {
+  .service-card { padding: 1.25rem 0 0 !important; }
+  .service-card h3 { margin-left: 4.5rem; }
+  .service-card p { padding: .6rem .8rem; }
+}
+
+/* Caption boxes in the service panels: inked top edge (a second paragraph continues the same box) */
+.service-card p { border-top: 3px solid var(--navy); }
+.service-card p + p { border-top: 0; }
