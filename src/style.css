@@ -4,11 +4,10 @@
 
 html, body { overflow-x: hidden; }
 html { scroll-behavior: smooth; }
-body { font-family: 'Figtree', system-ui, sans-serif; font-weight: 400; color: #14181A; background: #F4F7F2; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 400; font-size: 1.2rem; line-height: 1.55; color: #2B3A40; background: #F4F7F2; -webkit-font-smoothing: antialiased; }
 
-h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 350; letter-spacing: -0.01em; }
 
-:focus-visible { outline: 2px solid #D69A55; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #0B2A36; outline-offset: 3px; }
 
 /* Logo JPG has a white background: multiply lets it sit on the tinted page */
 .logo-blend { mix-blend-mode: multiply; }
@@ -18,8 +17,8 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .eyebrow { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
 
 /* Soft depth: gentle gradients and layered, low-opacity shadows */
-.hero-bg { background: radial-gradient(60rem 30rem at 85% 20%, #E3F0E6 0%, rgba(227,240,230,0) 70%),linear-gradient(180deg, #F4F7F2 0%, #FFFFFF 100%); }
-.btn-primary { background: linear-gradient(180deg, #2A6B48 0%, #1F5A3B 100%); }
+.hero-bg { background: radial-gradient(60rem 30rem at 85% 20%, #C9F2E1 0%, rgba(221,240,234,0) 70%),linear-gradient(180deg, #F4F7F2 0%, #FFFFFF 100%); }
+.btn-primary { background: linear-gradient(180deg, #139274 0%, #0D6B54 100%); }
 .card { background: #fff; border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(20,24,26,.05), 0 12px 32px -12px rgba(20,24,26,.15); }
 
 .btn { border-radius: 0.875rem; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
@@ -38,5 +37,191 @@ h1, h2, h3, .brand-name { font-family: 'Fraunces', Georgia, serif; font-weight: 
 .hover-lift h3 { transition: color .8s ease; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hover-lift:hover { transform: translateY(-2px); }
-  .hover-lift:hover h3 { color: #1F5A3B; }
+  .hover-lift:hover h3 { color: #0D6B54; }
 }
+
+/* Sticky header */
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(244,247,242,.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(20,24,26,.08); }
+.site-header nav.open { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; padding: 1rem 1.5rem; background: #F4F7F2; border-bottom: 1px solid rgba(20,24,26,.08); }
+section[id] { scroll-margin-top: 4rem; }
+
+/* Form fields */
+.field { display: grid; gap: .25rem; align-content: start; }
+.field-row { display: grid; gap: 1.25rem; align-items: end; }
+@media (min-width: 640px) { .field-row { grid-template-columns: 1fr 1fr; } .field-row--address { grid-template-columns: 1fr 9rem; } }
+.field input, .field textarea { font: inherit; color: inherit; width: 100%; padding: .5rem .85rem; }
+.field input:focus, .field textarea:focus { outline: 2px solid #D69A55; outline-offset: 1px; }
+.field .invalid, .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #B3402A; }
+
+/* Service panels: comic-book frames, inked in the logo's navy */
+.services-grid { counter-reset: panel; }
+.service-card {
+  --ink-comic: #0B2A36;
+  --tint: #C9F2E1;
+  counter-increment: panel;
+  position: relative;
+  background:
+    radial-gradient(circle, rgba(11,42,54,.09) 1.2px, transparent 1.6px) 0 0 / 9px 9px,
+    var(--tint);
+  border: 3px solid var(--ink-comic);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--shadow);
+  padding: 2.5rem 2.25rem 2rem !important;
+  transform: rotate(-.5deg);
+  transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s ease;
+}
+.services-grid article:nth-child(even) .service-card { transform: rotate(.5deg); --tint: #FFD8C6; }
+.services-grid article:nth-child(4n+1) .service-card { --tint: #CDE6FF; }
+.services-grid article:nth-child(4n+3) .service-card { --tint: #C9F2E1; }
+.services-grid article:nth-child(4n) .service-card { --tint: #E2D9FF; }
+/* text sits on a white "caption" area so the dots never hurt legibility */
+.service-card p { background: rgba(255,255,255,.88); padding: .6rem .8rem; border-radius: 4px; }
+.service-card::before {
+  content: counter(panel);
+  position: absolute; top: -3px; left: -3px;
+  min-width: 2.25rem; padding: .1rem .6rem;
+  background: #fff; color: var(--ink-comic);
+  border: 3px solid var(--ink-comic);
+  font-family: 'Bangers', cursive; letter-spacing: .14em; font-size: 1.35rem; line-height: 1.5; text-align: center;
+}
+.service-card h3 { font-family: 'Bangers', cursive; font-weight: 400; letter-spacing: .14em; font-size: 1.9rem; line-height: 1.1; color: var(--ink-comic); margin-bottom: .9rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-card:hover { transform: translate(-3px,-3px) rotate(0deg) !important; box-shadow: 10px 10px 0 var(--shadow); }
+}
+
+/* ───────── Comic-book look, site-wide ───────── */
+:root { --navy: #0B2A36; --shadow: #33373C; --yellow: #FFE9A6; }
+
+h1, h2, h3, .brand-name { font-family: 'Bangers', cursive; font-weight: 400; letter-spacing: .14em; color: var(--navy); }
+h1, h2 { font-family: 'Fredoka', sans-serif; font-weight: 600; letter-spacing: 0; color: var(--navy); }
+h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.1; }
+h2 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.1; }
+.brand-name.text-leaf, .brand-name .text-leaf { color: #0D6B54; }
+.font-display { font-family: 'Bangers', cursive; letter-spacing: .14em; }
+
+/* Section labels become stickers */
+p.eyebrow { display: inline-block; background: var(--yellow); color: var(--navy); border: 3px solid var(--navy); padding: .35rem 1rem; font-family: 'Bangers', cursive; font-weight: 400; font-size: 1.9rem; line-height: 1.1; letter-spacing: .14em; rotate: -1.5deg; box-shadow: 3px 3px 0 var(--shadow); }
+
+/* Header */
+.site-header { border-bottom: 3px solid var(--navy); background: #fff; }
+.site-header nav a { font-family: 'Fredoka', sans-serif; font-weight: 500; font-size: 1.1rem; letter-spacing: 0; }
+.site-header nav a:hover { color: #0D6B54; text-decoration: underline wavy var(--yellow); text-underline-offset: 6px; }
+.site-header nav.open { background: #fff; border-bottom: 3px solid var(--navy); }
+
+/* Hero: halftone sky */
+.hero-bg { background: radial-gradient(circle, rgba(16,130,104,.16) 1.4px, transparent 1.8px) 0 0 / 12px 12px, linear-gradient(180deg, #CDE6FF 0%, #F4F7F2 100%); }
+
+/* Buttons */
+.btn { border: 3px solid var(--navy); border-radius: 10px; box-shadow: 4px 4px 0 var(--shadow); font-family: 'Bangers', cursive; letter-spacing: .14em; transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease; }
+.btn-primary { background: #108268; color: #fff; }
+.btn-secondary { background: #fff; color: var(--navy); }
+.btn-secondary:hover { background: var(--yellow); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--shadow); }
+  .btn:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--shadow); }
+}
+
+/* Photo banners: inked top and bottom edges */
+.parallax { border-block: 4px solid var(--navy); }
+
+/* Cards (form, contact) */
+.card { border: 3px solid var(--navy); border-radius: 8px; box-shadow: 6px 6px 0 var(--shadow); }
+.card dt.eyebrow { background: none; border: 0; box-shadow: none; rotate: 0deg; padding: 0; display: block; font-family: 'Baloo 2', sans-serif; font-size: .75rem; letter-spacing: .18em; color: rgba(20,24,26,.55); }
+.field input, .field textarea { background: #fff; border: 2px solid var(--navy); border-radius: 6px; }
+.field input:focus, .field textarea:focus { outline: 3px solid var(--yellow); outline-offset: 0; }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #C0392B; background: #FDECEA; }
+
+/* Gallery frames */
+.gallery-frame { border: 3px solid var(--navy); border-radius: 6px; box-shadow: 6px 6px 0 var(--shadow); background: #fff; }
+.gallery-frame:nth-child(odd) { rotate: -1deg; }
+.gallery-frame:nth-child(even) { rotate: 1deg; }
+
+/* "Pourquoi nous choisir" mini panels */
+.mini-panel { position: relative; background: #fff; border: 3px solid var(--navy); border-radius: 6px; box-shadow: 4px 4px 0 var(--shadow); padding: 1.1rem 1.1rem 1.25rem; }
+.mini-panel:nth-child(3n+1) { rotate: -.6deg; background: #CDE6FF; }
+.mini-panel:nth-child(3n+2) { rotate: .6deg; background: #FFD8C6; }
+.mini-panel:nth-child(3n)   { rotate: -.3deg; background: #E2D9FF; }
+.mini-num { display: inline-block; background: #fff; border: 2px solid var(--navy); padding: 0 .55rem; font-family: 'Bangers', cursive; letter-spacing: .14em; font-size: 1.2rem; }
+
+/* Footer */
+footer { background: var(--navy); color: #cfe6ee !important; border-top: 4px solid var(--yellow) !important; }
+footer p:first-child { font-family: 'Bangers', cursive; font-size: 1.1rem; letter-spacing: .14em; color: var(--yellow); }
+
+/* Hero logo framed as a comic panel */
+.logo-panel { position: relative; width: min(100%, 22rem); margin: 0 auto; padding: 1.75rem 1.75rem 2.75rem; rotate: 1.5deg;
+  background: radial-gradient(circle, rgba(11,42,54,.05) 1.2px, transparent 1.6px) 0 0 / 12px 12px, #FFE9A6;
+  border: 4px solid var(--navy); border-radius: 6px; box-shadow: 8px 8px 0 var(--shadow); }
+.logo-caption { position: absolute; left: -4px; bottom: -4px; background: #fff; color: var(--navy); border: 3px solid var(--navy);
+  padding: .15rem .8rem; font-family: 'Bangers', cursive; font-size: 1.3rem; letter-spacing: .14em; }
+
+/* Form: inked comic fields */
+.field > span { font-family: 'Bangers', cursive; font-size: 1.15rem; letter-spacing: .14em; color: var(--navy); }
+.field input, .field textarea { border: 3px solid var(--navy); border-radius: 4px; background: #fff; box-shadow: 2px 2px 0 rgba(51,55,60,.35); transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease; }
+.field input:focus, .field textarea:focus { outline: none; background: #FFF6DD; transform: translate(-2px,-2px); box-shadow: 3px 3px 0 rgba(51,55,60,.35); }
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #C0392B; box-shadow: 3px 3px 0 #C0392B; background: #FDECEA; }
+.field textarea { resize: vertical; }
+/* Contact card: a comic panel with captioned info boxes */
+.contact-card { position: relative; display: grid; gap: 1rem; padding: 3rem 1.5rem 1.75rem; rotate: 1deg;
+  background: radial-gradient(circle, rgba(11,42,54,.10) 1.4px, transparent 1.8px) 0 0 / 10px 10px, #CDE6FF;
+  border-width: 4px; }
+.contact-card::before { content: 'Où nous trouver ?'; position: absolute; top: -4px; left: -4px; background: var(--yellow); color: var(--navy);
+  border: 3px solid var(--navy); padding: .1rem .9rem; font-family: 'Bangers', cursive; letter-spacing: .14em; font-size: 1.3rem; line-height: 1.5; }
+.contact-card > div { background: #fff; border: 3px solid var(--navy); border-radius: 4px; padding: .7rem 1rem .8rem; }
+.contact-card > div:nth-child(even) { rotate: -.5deg; }
+.contact-card dt.eyebrow { display: inline-block; margin-bottom: .25rem; padding: 0 .55rem; background: var(--yellow); border: 2px solid var(--navy); color: var(--navy); font-family: 'Bangers', cursive; letter-spacing: .14em; font-size: .95rem; }
+
+/* Two paragraphs in one service panel share a single white block */
+.service-card p:has(+ p) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: .3rem; }
+.service-card p + p { margin-top: 0 !important; border-top-left-radius: 0; border-top-right-radius: 0; padding-top: .3rem; }
+
+/* Soft hard-edged shadow under the white text blocks (paired paragraphs share one shadow) */
+.service-card p { box-shadow: 2px 2px 0 rgba(51,55,60,.35); }
+.service-card p:has(+ p) { box-shadow: 2px 0 0 rgba(51,55,60,.35); }
+
+/* Sharp corners on every panel, block and field */
+.service-card, .service-card p, .card, .contact-card > div, .gallery-frame, .mini-panel, .logo-panel, .field input, .field textarea,
+.service-card p:has(+ p), .service-card p + p { border-radius: 0; }
+
+/* Service panels: bigger corner number, title aligned to its right */
+.service-card { padding-top: 1.25rem !important; }
+.service-card::before { width: 3.75rem; height: 3.75rem; min-width: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; letter-spacing: 0; line-height: 1; }
+.service-card h3 { display: flex; align-items: center; min-height: 3.75rem; margin-top: calc(-1.25rem - 3px); margin-left: 2.25rem; margin-bottom: 1.1rem; }
+.service-card h3 { padding-block: 1.25rem; margin-bottom: .4rem; }
+/* Even 32px frame around the white text blocks (left, right, bottom; top is measured from the number box) */
+.service-card { padding: 1.25rem 2rem 2rem !important; }
+.service-card h3 { margin-left: 2.5rem; margin-bottom: 1.15rem; }
+
+/* "Pourquoi nous choisir ?" panels: same layout as the service panels */
+.mini-panel { padding: calc(3.75rem - 3px + 2rem) 2rem 2rem; }
+.mini-num { position: absolute; top: -3px; left: -3px; width: 3.75rem; height: 3.75rem; display: flex; align-items: center; justify-content: center;
+  padding: 0; border: 3px solid var(--navy); background: #fff; font-size: 2.6rem; letter-spacing: 0; line-height: 1; }
+.mini-panel p { background: rgba(255,255,255,.88); padding: .6rem .8rem; box-shadow: 2px 2px 0 rgba(51,55,60,.35); }
+.mini-panel { display: flex; flex-direction: column; padding: calc(3.75rem - 3px + 1.25rem) 1.25rem 1.25rem; }
+.mini-panel p { flex: 1; display: flex; align-items: center; margin: 0; }
+
+/* More room between a section sticker and the headline below it */
+p.eyebrow { margin-bottom: 2rem; }
+
+/* Same 32px below a headline as between sticker and headline */
+main h2[class], main h2 { margin-bottom: 2rem; }
+main h2 + p[class], main h2 + ul[class], main h2 + p, main h2 + ul { margin-top: 0; }
+
+/* Sharp buttons too */
+.btn { border-radius: 0; }
+
+/* Contact card: labels sit in the top-left corner of their box */
+.contact-card > div { position: relative; padding: 2.6rem 1.25rem 1rem; }
+.contact-card dt.eyebrow { position: absolute; top: -3px; left: -3px; margin: 0; border-width: 3px; padding: 0 .7rem; line-height: 1.5; }
+
+/* "Pourquoi nous choisir ?" caption boxes: same outlined white box as the contact info boxes */
+.mini-panel p { background: #fff; border: 3px solid var(--navy); box-shadow: none; }
+
+/* Offer form: same panel treatment as "Où nous trouver ?" */
+#offer-form { position: relative; padding: 3.25rem 1.5rem 1.75rem; rotate: -1deg; border-width: 4px;
+  background: radial-gradient(circle, rgba(11,42,54,.10) 1.4px, transparent 1.8px) 0 0 / 10px 10px, #C9F2E1; }
+#offer-form::before { content: 'Votre demande'; position: absolute; top: -4px; left: -4px; background: var(--yellow); color: var(--navy);
+  border: 3px solid var(--navy); padding: .1rem .9rem; font-family: 'Bangers', cursive; letter-spacing: .14em; font-size: 1.3rem; line-height: 1.5; }
+
+/* Header brand name as a sticker, like the section labels */
+.site-header .brand-name { display: inline-block; background: #69B9DD; color: var(--navy); border: 3px solid var(--navy); padding: .15rem .9rem;
+  font-size: 1.5rem; line-height: 1.2; rotate: -1.5deg; box-shadow: 3px 3px 0 var(--shadow); }

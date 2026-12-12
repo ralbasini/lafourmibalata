@@ -35,3 +35,44 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   window.addEventListener('resize', updateParallax)
   updateParallax()
 }
+
+// ── Mobile navigation
+const navToggle = document.getElementById('nav-toggle')
+const nav = document.getElementById('nav')
+navToggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('open')
+  nav.classList.toggle('hidden', !open)
+  navToggle.setAttribute('aria-expanded', String(open))
+})
+nav.addEventListener('click', (e) => {
+  if (e.target.tagName === 'A' && navToggle.offsetParent !== null) {
+    nav.classList.remove('open'); nav.classList.add('hidden'); navToggle.setAttribute('aria-expanded', 'false')
+  }
+})
+
+// ── Offer form: static site, so the request is sent through the visitor's mail client
+const form = document.getElementById('offer-form')
+const status = document.getElementById('offer-status')
+form.addEventListener('submit', (e) => {
+  e.preventDefault()
+  let valid = true
+  form.querySelectorAll('[required]').forEach((f) => {
+    const ok = f.value.trim() !== '' && f.checkValidity()
+    f.setAttribute('aria-invalid', String(!ok))
+    if (!ok) valid = false
+  })
+  if (!valid) { status.textContent = 'Merci de compléter les champs obligatoires (*).'; return }
+  const d = Object.fromEntries(new FormData(form))
+  const body = [
+    `Entreprise : ${d.entreprise || '-'}`,
+    `Nom : ${d.nom}`,
+    `Prénom : ${d.prenom}`,
+    `Adresse : ${d.rue || '-'}, ${d.npa || ''}`,
+    `Téléphone : ${d.telephone}`,
+    `E-mail : ${d.email}`,
+    '',
+    d.message
+  ].join('\n')
+  window.location.href = `mailto:info@lafourmibalata.ch?subject=${encodeURIComponent('Demande d’offre — ' + d.prenom + ' ' + d.nom)}&body=${encodeURIComponent(body)}`
+  status.textContent = 'Votre messagerie va s’ouvrir pour envoyer la demande.'
+})
