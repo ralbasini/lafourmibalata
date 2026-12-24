@@ -58,7 +58,7 @@ p + p { margin-top: .9rem; }
 .nav-toggle { padding: .45rem 1rem; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; font-size: .9375rem; color: var(--navy); background: #fff; }
 
 /* ───────── Buttons ───────── */
-.btn { display: inline-block; border-radius: 10px; font-family: var(--font-head); font-weight: 700; font-size: 1rem; letter-spacing: 0; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s; }
+.btn { display: inline-block; border-radius: 10px; font-family: var(--font-head); font-weight: 500; font-size: 1rem; letter-spacing: 0; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s; }
 .btn-primary { background: var(--green); color: #fff; border: 1px solid var(--green); border-radius: var(--radius); box-shadow: var(--shadow); }
 .btn-primary:hover { background: var(--green-deep); border-color: var(--green-deep); transform: translateY(-1px); }
 .btn-secondary { background: #fff; color: var(--navy); border: 1px solid #E9EFF2; border-radius: var(--radius); box-shadow: var(--shadow); }
