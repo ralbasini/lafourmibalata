@@ -13,19 +13,21 @@
 - Logo source: `private/logo.png` (7050x7164, transparent). Web versions: `public/assets/images/logo-800.webp`, `logo-400.webp`, favicon `public/favicon.png`.
 - The contact form is static: it builds a `mailto:` link to info@lafourmibalata.ch (see `src/main.js`). The SREN logo has not been supplied, so the footer only has text.
 
-## Look & feel: comic book
+## Look & feel: clean, professional (redesigned Dec 2026)
 
-Everything is styled as comic-book panels. Tokens are CSS variables at the top of the comic section of `src/style.css`.
+The client (Jérémie) disliked the earlier comic-book theme, so the site was redesigned as a clean corporate look. Do not bring back comic elements (stickers, hard shadows, tilts, halftone, Bangers). Same structure and French content as before.
 
-- **Colors:** navy `#0B2C39` (sampled from the logo; outlines, shadows, text on stickers, footer), logo blue `#69B9DD`, logo green `#108268`, sticker yellow `--yellow` `#FFE9A6`. Panel pastels: sky `#CDE6FF`, mint `#C9F2E1`, peach `#FFD8C6`, lavender `#E2D9FF`.
-- **Fonts:** Bangers for stickers, buttons, panel titles, captions, with `letter-spacing: .14em` everywhere it is used. Fredoka (600) for h1/h2 and the top menu. Baloo 2 for all body text (1.2rem, one size and color site-wide, 12px / `mt-3` between paragraphs).
-- **Panels:** thick navy outline (3-4px), square corners (no rounding, buttons included), extruded shadow built from 1px steps (`--sh-N` variables) in navy, halftone dot background, slight alternating tilt (`rotate`, not `transform`, so it doesn't clash with the fade-in).
-- **Vocabulary the user uses:** *panel* (framed card), *number box* (white square in a panel's top-left corner), *caption box* (white text block inside a panel, with a navy top border), *sticker* (yellow label like "Nos services"), *to-do panel* (the "Pourquoi nous choisir ?" checklist).
-- **Layout widths:** Nos services and Demande d'offre use `max-w-[92rem]`; other sections `max-w-6xl`. Services are 2 per row from `lg`, the last one centered at half width. 32px between sticker, headline and content.
-- **Mobile:** hero logo comes first (`order-first`). In the service panels the caption box touches the outline (no side or bottom padding).
+- **Tokens** are CSS variables at the top of `src/style.css`, sampled from the logo: navy `#0B2C39` (text on light, footer), logo blue `#69B9DD` (accents), logo green `#108268` (primary buttons, labels), plus light tints and neutral grays.
+- **Fonts:** Manrope (700/800) for headings and buttons, Inter for body text. Loaded from Google Fonts in `src/index.html`.
+- **Components:** white cards with a 1px border, 14px radius and a soft shadow; service cards have a blue top accent; section labels are small uppercase green text with a short blue line; buttons are rounded (green filled, navy outlined); the "Pourquoi nous choisir ?" section is one checklist card with green check circles; the form uses standard bordered inputs with a green focus ring.
+- **Layout:** every section uses `max-w-6xl`. Services are 2 per row from `lg` with the last card centered at half width. Hero logo is shown directly (no frame) and comes first on mobile (`order-first`).
+- Tailwind is used for layout utilities; the look itself lives in `src/style.css` (rewritten from scratch, no override layers).
+
+## Checking visual changes
+
+Use Playwright (install it outside the repo, e.g. in the scratchpad) to screenshot `http://localhost:5173/` at 1280px and 390px wide and zoom on details, instead of guessing.
 
 ## Gotchas
 
-- `src/style.css` grew by appending override blocks, so later rules win. Before changing a style, search the file for all rules on that selector and edit the last one.
-- Tilted elements get a smoothing fix (`backface-visibility: hidden`, transparent outline) against jagged edges. Panel backgrounds use `background-clip: padding-box` so the fill doesn't show under the outline.
 - Console error `background-redux-new.js` comes from a browser extension, not the site.
+- Full-page screenshots may show blank gallery images: they are lazy-loaded.

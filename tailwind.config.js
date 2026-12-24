@@ -4,20 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink:   '#14181A',
-        leaf:  '#0D6B54',
-        sage:  '#86C7B4',
-        mist:  '#F4F7F2',
-        straw: '#E8A23A',
-        broom: '#D69A55',
-        'broom-deep': '#B5772F',
-        sun:   '#EBC884',
-        peach: '#F6E8D4',
-        pale:  '#DDF0EA',
+        navy:  '#0B2C39',
+        blue:  '#69B9DD',
+        green: '#108268',
       },
       fontFamily: {
-        display: ['"Bangers"', 'cursive'],
-        body:    ['"Baloo 2"', 'system-ui', 'sans-serif'],
+        display: ['"Manrope"', 'system-ui', 'sans-serif'],
+        body:    ['"Inter"', 'system-ui', 'sans-serif'],
       },
     },
   },
