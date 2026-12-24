@@ -72,10 +72,7 @@ p + p { margin-top: .9rem; }
 .panel, .service-card {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.service-card { position: relative; overflow: hidden; height: 100%; padding: 2rem; transition: box-shadow .25s, transform .25s; }
-.service-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--green), var(--blue)) 0 0 / 200% 100% repeat-x;
-  animation: card-flow var(--flow-dur, 14s) linear var(--flow-delay, 0s) infinite var(--flow-dir, normal); }
-@keyframes card-flow { to { background-position-x: 200%; } }
+.service-card { height: 100%; padding: 2rem; border-top: 3px solid var(--blue); transition: box-shadow .25s, transform .25s; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .service-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(11, 44, 57, .05), 0 18px 40px -14px rgba(11, 44, 57, .28); }
 }
@@ -129,5 +126,4 @@ footer p + p { margin-top: .25rem; }
   html { scroll-behavior: auto; }
   .fade-in { opacity: 1; transform: none; transition: none; }
   .btn, .service-card { transition: none; }
-  .service-card::before { animation: none; }
 }
