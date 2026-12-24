@@ -18,7 +18,7 @@
 The client (Jérémie) disliked the earlier comic-book theme, so the site was redesigned as a clean corporate look. Do not bring back comic elements (stickers, hard shadows, tilts, halftone, Bangers). Same structure and French content as before.
 
 - **Tokens** are CSS variables at the top of `src/style.css`, sampled from the logo: navy `#0B2C39` (text on light, footer), logo blue `#69B9DD` (accents), logo green `#108268` (primary buttons, labels), plus light tints and neutral grays.
-- **Fonts:** Manrope (700/800) for headings and buttons, Inter for body text. Loaded from Google Fonts in `src/index.html`.
+- **Fonts:** Sora (600/700, tracking -.03em) for headings, buttons and the brand name, Inter for body text. The heading font is the `--font-head` variable. Loaded from Google Fonts in `src/index.html`.
 - **Components:** white cards with a 1px border, 14px radius and a soft shadow; service cards have a blue top accent; section labels are small uppercase green text with a short blue line; buttons are rounded (green filled, navy outlined); the "Pourquoi nous choisir ?" section is one checklist card with green check circles; the form uses standard bordered inputs with a green focus ring.
 - **Layout:** every section uses `max-w-6xl`. Services are 2 per row from `lg` with the last card centered at half width. Hero logo is shown directly (no frame) and comes first on mobile (`order-first`).
 - Tailwind is used for layout utilities; the look itself lives in `src/style.css` (rewritten from scratch, no override layers).

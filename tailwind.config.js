@@ -9,7 +9,7 @@ export default {
         green: '#108268',
       },
       fontFamily: {
-        display: ['"Manrope"', 'system-ui', 'sans-serif'],
+        display: ['"Sora"', 'system-ui', 'sans-serif'],
         body:    ['"Inter"', 'system-ui', 'sans-serif'],
       },
     },

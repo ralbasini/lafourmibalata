@@ -76,3 +76,11 @@ form.addEventListener('submit', (e) => {
   window.location.href = `mailto:info@lafourmibalata.ch?subject=${encodeURIComponent('Demande d’offre — ' + d.prenom + ' ' + d.nom)}&body=${encodeURIComponent(body)}`
   status.textContent = 'Votre messagerie va s’ouvrir pour envoyer la demande.'
 })
+
+// ── Service cards: each top gradient flows slowly, with its own random phase, speed and direction
+document.querySelectorAll('.service-card').forEach((card) => {
+  const dur = 12 + Math.random() * 10 // 12–22 s per loop
+  card.style.setProperty('--flow-dur', `${dur.toFixed(1)}s`)
+  card.style.setProperty('--flow-delay', `-${(Math.random() * dur).toFixed(1)}s`)
+  card.style.setProperty('--flow-dir', Math.random() < 0.5 ? 'normal' : 'reverse')
+})

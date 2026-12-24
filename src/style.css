@@ -15,7 +15,11 @@
   --tint-green: #E6F4EF;
   --page: #FAFCFD;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(11, 44, 57, .05), 0 10px 30px -12px rgba(11, 44, 57, .18);
+  --font-head: 'Sora', system-ui, sans-serif;
+  --head-weight: 600;
+  --head-weight-xl: 700;
+  --head-tracking: -.03em;
+  --shadow: 2px 4px 2px rgba(11, 44, 57, .05), 2px 4px 30px -8px rgba(11, 44, 57, .2);
 }
 
 html, body { overflow-x: hidden; }
@@ -32,8 +36,8 @@ section[id] { scroll-margin-top: 4.5rem; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
 /* ───────── Typography ───────── */
-h1, h2, h3 { font-family: 'Manrope', system-ui, sans-serif; color: var(--navy); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
-h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; }
+h1, h2, h3 { font-family: var(--font-head); color: var(--navy); font-weight: var(--head-weight); letter-spacing: var(--head-tracking); line-height: 1.15; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: var(--head-weight-xl); }
 h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); margin-bottom: 1.5rem; max-width: 40rem; }
 h3 { font-size: 1.25rem; line-height: 1.3; margin-bottom: .75rem; letter-spacing: -.01em; }
 p + p { margin-top: .9rem; }
@@ -46,7 +50,7 @@ p + p { margin-top: .9rem; }
 
 /* ───────── Header ───────── */
 .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: .65rem; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.125rem; color: var(--navy); letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: .65rem; font-family: var(--font-head); font-weight: 800; font-size: 1.125rem; color: var(--navy); letter-spacing: -.01em; }
 .brand img { height: 2.5rem; width: auto; }
 .site-header nav a { font-size: .9375rem; font-weight: 500; color: var(--navy); padding: .25rem 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
 .site-header nav a:hover { color: var(--green); border-bottom-color: var(--blue); }
@@ -54,11 +58,11 @@ p + p { margin-top: .9rem; }
 .nav-toggle { padding: .45rem 1rem; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; font-size: .9375rem; color: var(--navy); background: #fff; }
 
 /* ───────── Buttons ───────── */
-.btn { display: inline-block; border-radius: 10px; font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s; }
-.btn-primary { background: var(--green); color: #fff; border: 2px solid var(--green); box-shadow: 0 6px 16px -6px rgba(16, 130, 104, .6); }
+.btn { display: inline-block; border-radius: 10px; font-family: var(--font-head); font-weight: 700; font-size: 1rem; letter-spacing: 0; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .2s; }
+.btn-primary { background: var(--green); color: #fff; border: 1px solid var(--green); border-radius: var(--radius); box-shadow: var(--shadow); }
 .btn-primary:hover { background: var(--green-deep); border-color: var(--green-deep); transform: translateY(-1px); }
-.btn-secondary { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
-.btn-secondary:hover { background: var(--navy); color: #fff; }
+.btn-secondary { background: #fff; color: var(--navy); border: 1px solid #E9EFF2; border-radius: var(--radius); box-shadow: var(--shadow); }
+.btn-secondary:hover { border-color: var(--blue); color: var(--green); }
 
 /* ───────── Hero ───────── */
 .hero-bg { background: radial-gradient(60rem 30rem at 90% 0%, #DCEEF7 0%, rgba(220, 238, 247, 0) 70%), linear-gradient(180deg, var(--tint) 0%, var(--page) 100%); }
@@ -68,7 +72,10 @@ p + p { margin-top: .9rem; }
 .panel, .service-card {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.service-card { height: 100%; padding: 2rem; border-top: 3px solid var(--blue); transition: box-shadow .25s, transform .25s; }
+.service-card { position: relative; overflow: hidden; height: 100%; padding: 2rem; transition: box-shadow .25s, transform .25s; }
+.service-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--blue), var(--green), var(--blue)) 0 0 / 200% 100% repeat-x;
+  animation: card-flow var(--flow-dur, 14s) linear var(--flow-delay, 0s) infinite var(--flow-dir, normal); }
+@keyframes card-flow { to { background-position-x: 200%; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .service-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(11, 44, 57, .05), 0 18px 40px -14px rgba(11, 44, 57, .28); }
 }
@@ -78,12 +85,10 @@ p + p { margin-top: .9rem; }
 
 /* ───────── Checklist ───────── */
 .checklist { list-style: none; margin: 2rem 0 0; padding: 1rem 2rem; display: grid; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-.checklist li { display: flex; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); color: var(--navy); font-weight: 500; }
-.checklist li:last-child { border-bottom: 0; }
-.check { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; background: var(--tint-green); color: var(--green); font-size: .95rem; font-weight: 800; line-height: 1; }
+.checklist li { display: flex; align-items: center; gap: 1rem; padding: .75rem 0; color: var(--navy); font-weight: 500; }
+.check { flex: none; width: .75rem; height: .75rem; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px rgba(105, 185, 221, .22); margin: 0 .35rem; }
 @media (min-width: 768px) {
   .checklist { grid-template-columns: 1fr 1fr; column-gap: 3rem; padding: 1.25rem 2.5rem; }
-  .checklist li:nth-last-child(2) { border-bottom: 0; }
 }
 
 /* ───────── Form ───────── */
@@ -124,4 +129,5 @@ footer p + p { margin-top: .25rem; }
   html { scroll-behavior: auto; }
   .fade-in { opacity: 1; transform: none; transition: none; }
   .btn, .service-card { transition: none; }
+  .service-card::before { animation: none; }
 }
