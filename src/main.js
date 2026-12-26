@@ -111,14 +111,6 @@ function fillDrops (layer, { seed: s0, count, sizeScale = 1, inside = () => true
 }
 const heroDrops = document.querySelector('.hero-bg > .drops')
 if (heroDrops) fillDrops(heroDrops, { seed: 11, count: (r) => Math.min(700, Math.round(360 * r / 0.55)) })
-// on the logo: same bead size in pixels (the logo box is about 3.6x narrower than the hero), only inside the round badge
-const logoDrops = document.querySelector('.drops--logo')
-if (logoDrops) {
-  fillDrops(logoDrops, {
-    seed: 23, sizeScale: 3.2, count: () => 140,
-    inside: (x, y, ratio) => Math.hypot(x - 55, (y - 58 * ratio) / 1) < 45
-  })
-}
 
 // ── Before/after kitchen: scratch the dirty photo to reveal the clean one
 const scratch = document.getElementById('scratch')
