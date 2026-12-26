@@ -26,7 +26,7 @@ The client (Jérémie) disliked the earlier comic-book theme, so the site was re
 ## Interactive pieces
 
 - **Hero droplets:** `.drops` in `src/index.html` is filled by `src/main.js` with a fixed pseudo-random layout of water beads (styled in `src/style.css`), behind the hero content.
-- **Service cards:** first sentence + `+` button; on phones only the titles show. Card photos are free Pexels stock images in `public/assets/images/services/` (placeholders for real job photos).
+- **Service tiles:** photo background with the title on a dark fade; the text opens with the `+` button (CSS in `src/style.css`, behaviour in `src/main.js`). Grid is 3 columns on desktop (last tile full width), 2 on tablets, 1 on phones with low tiles. Photos are free Pexels stock images in `public/assets/images/services/` (placeholders for real job photos; `exterieur` is a lawn-mower photo).
 - **Scratch-to-reveal kitchen (Réalisations):** `#scratch` draws `cuisine-sale.webp` on a canvas over `cuisine-propre.webp`; scratching with mouse or finger erases the canvas. The "dirty" image is a synthetic version made from a free Pexels clean-kitchen photo (grime added by script), not a real photo: replace both files with a real before/after pair of the same kitchen when available (same size and framing).
 - **Footer:** the SREN logo is cropped from the logo shown on pronetservices.ch (member must confirm usage); the "Entreprise formatrice" vignette comes from `private/`.
 
