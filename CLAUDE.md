@@ -23,6 +23,13 @@ The client (Jérémie) disliked the earlier comic-book theme, so the site was re
 - **Layout:** every section uses `max-w-6xl`. Services are 2 per row from `lg` with the last card centered at half width. Hero logo is shown directly (no frame) and comes first on mobile (`order-first`).
 - Tailwind is used for layout utilities; the look itself lives in `src/style.css` (rewritten from scratch, no override layers).
 
+## Interactive pieces
+
+- **Hero droplets:** `.drops` in `src/index.html` is filled by `src/main.js` with a fixed pseudo-random layout of water beads (styled in `src/style.css`), behind the hero content.
+- **Service cards:** first sentence + `+` button; on phones only the titles show. Card photos are free Pexels stock images in `public/assets/images/services/` (placeholders for real job photos).
+- **Scratch-to-reveal kitchen (Réalisations):** `#scratch` draws `cuisine-sale.webp` on a canvas over `cuisine-propre.webp`; scratching with mouse or finger erases the canvas. The "dirty" image is a synthetic version made from a free Pexels clean-kitchen photo (grime added by script), not a real photo: replace both files with a real before/after pair of the same kitchen when available (same size and framing).
+- **Footer:** the SREN logo is cropped from the logo shown on pronetservices.ch (member must confirm usage); the "Entreprise formatrice" vignette comes from `private/`.
+
 ## Checking visual changes
 
 Use Playwright (install it outside the repo, e.g. in the scratchpad) to screenshot `http://localhost:5173/` at 1280px and 390px wide and zoom on details, instead of guessing.

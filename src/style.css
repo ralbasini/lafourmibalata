@@ -65,20 +65,72 @@ p + p { margin-top: .9rem; }
 .btn-secondary:hover { border-color: var(--blue); color: var(--green); }
 
 /* ───────── Hero ───────── */
-.hero-bg { background: radial-gradient(60rem 30rem at 90% 0%, #DCEEF7 0%, rgba(220, 238, 247, 0) 70%), linear-gradient(180deg, var(--tint) 0%, var(--page) 100%); }
-.hero-logo { width: min(100%, 22rem); height: auto; margin: 0 auto; filter: drop-shadow(0 18px 28px rgba(11, 44, 57, .22)); }
+.hero-bg { position: relative; overflow: hidden; background: radial-gradient(60rem 30rem at 90% 0%, #DCEEF7 0%, rgba(220, 238, 247, 0) 70%), linear-gradient(180deg, var(--tint) 0%, var(--page) 100%); }
+.hero-logo-wrap { position: relative; width: min(100%, 22rem); margin: 0 auto; }
+.hero-logo { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 28px rgba(11, 44, 57, .22)); }
+/* Pearly water droplets scattered over the hero background, like water beads on glass */
+.drops { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.drop {
+  position: absolute; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 34% 27%, rgba(255,255,255,.95) 0 9%, rgba(255,255,255,0) 24%),
+    radial-gradient(circle at 55% 66%, rgba(170,220,242,.22) 0 28%, rgba(105,185,221,.34) 68%, rgba(46,120,165,.5) 100%);
+  box-shadow: 0 1px 1px rgba(11,44,57,.22);
+}
 
 /* ───────── Cards & panels ───────── */
 .panel, .service-card {
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.service-card { height: 100%; padding: 2rem; border-top: 3px solid var(--blue); transition: box-shadow .25s, transform .25s; }
+.service-card { background: linear-gradient(90deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.62) 45%, rgba(255,255,255,.05) 100%), var(--bg) center / cover; height: 100%; padding: 2rem; border-top: 3px solid var(--blue); display: flex; flex-direction: column; transition: box-shadow .25s, transform .25s; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .service-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(11, 44, 57, .05), 0 18px 40px -14px rgba(11, 44, 57, .28); }
 }
 
+
+/* Service card photos (free-to-use Pexels stock images; replace with real job photos when available) */
+.service-card[data-photo="conciergerie"] { --bg: url(/assets/images/services/conciergerie.webp); }
+.service-card[data-photo="interieur"] { --bg: url(/assets/images/services/interieur.webp); }
+.service-card[data-photo="exterieur"] { --bg: url(/assets/images/services/exterieur.webp); }
+.service-card[data-photo="bureaux"] { --bg: url(/assets/images/services/bureaux.webp); }
+.service-card[data-photo="chantier"] { --bg: url(/assets/images/services/chantier.webp); }
+.service-card[data-photo="specifiques"] { --bg: url(/assets/images/services/specifiques.webp); }
+.service-card[data-photo="nacelle"] { --bg: url(/assets/images/services/nacelle.webp); }
+
+/* Service cards: first sentence visible, the rest opens with the + button */
+.more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.more > div { overflow: hidden; }
+.more p:first-child { margin-top: .9rem; }
+.more-toggle { margin: 1.25rem 0 0 auto; width: 2.25rem; height: 2.25rem; flex: none; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--green); font-size: 1.375rem; line-height: 1; display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); transition: transform .3s, background-color .2s, color .2s, border-color .2s; }
+.more-toggle:hover { border-color: var(--blue); }
+.service-card:has(.more-toggle[aria-expanded="true"]) .more { grid-template-rows: 1fr; }
+.more-toggle[aria-expanded="true"] { transform: rotate(45deg); background: var(--green); color: #fff; border-color: var(--green); }
+.service-card:not(:has(.more-toggle)) { padding-bottom: 2rem; }
+
+/* Phones: compact cards, title and + on one row; all the text opens with the + button */
+@media (max-width: 767px) {
+  .service-card { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: .75rem; padding: 1rem 1.25rem; }
+  .service-card h3 { grid-column: 1; grid-row: 1; margin: 0; }
+  .service-card .more-toggle { grid-column: 2; grid-row: 1; margin: 0; }
+  .service-card .lead, .service-card .more { grid-column: 1 / -1; }
+  .service-card .lead { display: none; }
+  .service-card:has(.more-toggle[aria-expanded="true"]) .lead { display: block; margin-top: .75rem; }
+}
+@media (min-width: 768px) { .mobile-only { display: none; } }
+
 /* ───────── Gallery ───────── */
 .gallery-frame { border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* Scratch-to-reveal: dirty kitchen on top, clean kitchen underneath */
+.scratch { position: relative; aspect-ratio: 3 / 2; max-width: 56rem; width: 100%; margin: .5rem auto 0; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); background: #ddd; }
+.scratch-clean, .scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scratch-clean { object-fit: cover; }
+.scratch-canvas { cursor: crosshair; touch-action: none; transition: opacity .7s ease; }
+.scratch.done .scratch-canvas { opacity: 0; pointer-events: none; }
+.scratch-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .6rem 1.1rem; border-radius: 999px; background: rgba(11, 44, 57, .78); color: #fff; font: 600 1rem var(--font-head); letter-spacing: -.01em; pointer-events: none; transition: opacity .4s ease; }
+.scratch.touched .scratch-hint, .scratch.done .scratch-hint { opacity: 0; }
+.scratch-btn { position: absolute; right: .75rem; bottom: .75rem; padding: .45rem .9rem; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--navy); border: 1px solid var(--line); font: 600 .875rem var(--font-head); cursor: pointer; box-shadow: var(--shadow); }
+.scratch-btn:hover { color: var(--green); border-color: var(--blue); }
 
 /* ───────── Checklist ───────── */
 .checklist { list-style: none; margin: 2rem 0 0; padding: 1rem 2rem; display: grid; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -115,9 +167,20 @@ p + p { margin-top: .9rem; }
 .parallax-img { will-change: transform; }
 
 /* ───────── Footer ───────── */
-footer { background: var(--navy); color: #C9D8DF; text-align: center; padding: 2.5rem 1.5rem; font-size: .9375rem; }
+footer { background: #1D5271; color: #E4EEF2; text-align: center; padding: 2.5rem 1.5rem; font-size: .9375rem; }
 footer .brand { display: inline-flex; color: #fff; margin-bottom: 1rem; }
 footer p + p { margin-top: .25rem; }
+/* Banner spans the full width of the footer, edge to edge, flush with its top */
+/* Banner spans the full width, edge to edge; logo sizes scale with the banner (container units) */
+.footer-banner { position: relative; container-type: inline-size; margin: -2.5rem -1.5rem 1.75rem; }
+.footer-banner img { display: block; width: 100%; height: auto; }
+.footer-bottom { max-width: 72rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.footer-logos { display: flex; align-items: center; gap: .9rem; }
+@media (min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; } .footer-text { text-align: left; } }
+.logo-tile { background: #fff; border-radius: 10px; padding: .55rem 1rem; display: grid; place-items: center; }
+.logo-tile img { height: 1.75rem; width: auto; }
+.logo-tile--round { border-radius: 50%; padding: .35rem; }
+.logo-tile--round img { height: 3rem; }
 
 /* ───────── Motion ───────── */
 .fade-in { opacity: 0; transform: translateY(10px); transition: opacity .8s ease, transform .8s ease; }
@@ -125,5 +188,21 @@ footer p + p { margin-top: .25rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade-in { opacity: 1; transform: none; transition: none; }
-  .btn, .service-card { transition: none; }
+  .btn, .service-card, .more, .more-toggle, .scratch-canvas, .scratch-hint { transition: none; }
 }
+
+/* Opened card: stronger veil so the long text stays easy to read over the photo */
+.service-card:has(.more-toggle[aria-expanded="true"]) { background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.88) 60%, rgba(255,255,255,.6) 100%), var(--bg) center / cover; }
+
+/* Footer below the banner is white */
+footer { background: #fff; color: var(--text); border-top: 0; }
+.logo-tile { background: transparent; padding: 0; border-radius: 0; }
+.logo-tile--round { padding: 0; }
+
+/* Logos band: white strip above the footer; the footer itself (banner + copyright) is the banner's blue */
+.logos-band { background: #fff; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem; padding: 1.75rem 1.5rem; }
+.logos-band .logo-tile img { height: 2.5rem; width: auto; }
+.logos-band .logo-tile--round img { height: 4.25rem; }
+footer { background: #1D5271; color: #E4EEF2; }
+.footer-bottom { justify-content: center; }
+.footer-text { text-align: center; }

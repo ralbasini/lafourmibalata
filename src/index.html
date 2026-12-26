@@ -31,7 +31,8 @@
   <main id="top">
     <!-- Accueil -->
     <section class="hero-bg">
-    <div class="max-w-6xl mx-auto px-6 py-20 md:py-32 grid md:grid-cols-[1.4fr_1fr] gap-12 items-center">
+    <div class="drops" aria-hidden="true"></div>
+    <div class="hero-inner relative z-10 max-w-6xl mx-auto px-6 py-20 md:py-32 grid md:grid-cols-[1.4fr_1fr] gap-12 items-center">
       <div>
         <p class="eyebrow">Entreprise de nettoyage · Depuis 1991</p>
         <h1>
@@ -46,7 +47,9 @@
         </div>
       </div>
       <div class="justify-self-center text-center order-first md:order-none">
-        <img src="/assets/images/logo-800.webp" width="693" height="800" alt="Logo La Fourmi Balata : une fourmi tenant un balai" class="hero-logo">
+        <div class="hero-logo-wrap">
+          <img src="/assets/images/logo-800.webp" width="693" height="800" alt="Logo La Fourmi Balata : une fourmi tenant un balai" class="hero-logo">
+        </div>
       </div>
     </div>
     </section>
@@ -80,47 +83,58 @@
 
         <div class="grid lg:grid-cols-2 gap-6 lg:gap-8">
           <article class="fade-in">
-            <div class="service-card">
+            <div class="service-card" data-photo="conciergerie">
               <h3>Conciergerie et service technique</h3>
-              <p>Nous assurons l’entretien et la propreté des immeubles au quotidien : parties communes, cages d’escaliers, rampes et ascenseurs. Nos prestations comprennent aussi la gestion des déchets, l’entretien des espaces extérieurs, le nettoyage des parkings et le suivi des installations techniques.</p>
-              <p>Grâce à notre compétence en électricité, attestée par un CFC d’électricien, nous assurons le suivi de divers équipements techniques, ainsi que les petits travaux et réparations courantes, pour des espaces propres, fonctionnels, sécurisés et bien entretenus.</p>
+              <p class="lead">Nous assurons l’entretien et la propreté des immeubles au quotidien : parties communes, cages d’escaliers, rampes et ascenseurs.</p>
+              <div class="more" id="more-1"><div><p>Nos prestations comprennent aussi la gestion des déchets, l’entretien des espaces extérieurs, le nettoyage des parkings et le suivi des installations techniques.</p><p>Grâce à notre compétence en électricité, attestée par un CFC d’électricien, nous assurons le suivi de divers équipements techniques, ainsi que les petits travaux et réparations courantes, pour des espaces propres, fonctionnels, sécurisés et bien entretenus.</p></div></div>
+              <button type="button" class="more-toggle" aria-expanded="false" aria-controls="more-1" aria-label="Afficher la suite : Conciergerie et service technique"><span aria-hidden="true">+</span></button>
             </div>
           </article>
           <article class="fade-in">
-            <div class="service-card">
+            <div class="service-card" data-photo="interieur">
               <h3>Nettoyage et entretien intérieur</h3>
-              <p>Des prestations ponctuelles pour les maisons, les appartements et les locaux professionnels. Nous prenons soin des surfaces, des sols et du mobilier intérieur, en adaptant nos interventions à chaque espace, avec une attention particulière portée aux finitions.</p>
+              <p class="lead">Des prestations ponctuelles pour les maisons, les appartements et les locaux professionnels.</p>
+              <div class="more" id="more-2"><div><p>Nous prenons soin des surfaces, des sols et du mobilier intérieur, en adaptant nos interventions à chaque espace, avec une attention particulière portée aux finitions.</p></div></div>
+              <button type="button" class="more-toggle" aria-expanded="false" aria-controls="more-2" aria-label="Afficher la suite : Nettoyage et entretien intérieur"><span aria-hidden="true">+</span></button>
             </div>
           </article>
           <article class="fade-in">
-            <div class="service-card">
+            <div class="service-card" data-photo="exterieur">
               <h3>Entretien extérieur</h3>
-              <p>Nettoyage et entretien des terrasses, des cours, des parkings et des autres espaces extérieurs : nettoyage haute pression, entretien des façades, nettoyage du mobilier extérieur. Nous préservons la propreté et l’aspect de vos aménagements tout au long de l’année.</p>
+              <p class="lead">Nettoyage et entretien des terrasses, des cours, des parkings et des autres espaces extérieurs : nettoyage haute pression, entretien des façades, nettoyage du mobilier extérieur.</p>
+              <div class="more" id="more-3"><div><p>Nous préservons la propreté et l’aspect de vos aménagements tout au long de l’année.</p></div></div>
+              <button type="button" class="more-toggle" aria-expanded="false" aria-controls="more-3" aria-label="Afficher la suite : Entretien extérieur"><span aria-hidden="true">+</span></button>
             </div>
           </article>
           <article class="fade-in">
-            <div class="service-card">
+            <div class="service-card" data-photo="bureaux">
               <h3>Nettoyage de bureaux</h3>
-              <p>Entretien régulier ou ponctuel de vos bureaux et locaux professionnels, avec des interventions adaptées à votre activité et à vos horaires, pour un environnement de travail propre, soigné et agréable, pour vos collaborateurs comme pour vos visiteurs.</p>
+              <p class="lead" id="more-lead-bureaux">Entretien régulier ou ponctuel de vos bureaux et locaux professionnels, avec des interventions adaptées à votre activité et à vos horaires, pour un environnement de travail propre, soigné et agréable, pour vos collaborateurs comme pour vos visiteurs.</p>
+              <button type="button" class="more-toggle mobile-only" aria-expanded="false" aria-controls="more-lead-bureaux" aria-label="Afficher la suite : Nettoyage de bureaux"><span aria-hidden="true">+</span></button>
             </div>
           </article>
           <article class="fade-in">
-            <div class="service-card">
+            <div class="service-card" data-photo="chantier">
               <h3>Nettoyage de fin de chantier</h3>
-              <p>Après des travaux de construction ou de rénovation, nous remettons vos locaux en état : poussières et résidus de chantier éliminés, sols, vitres et sanitaires nettoyés, finitions soignées. Vos espaces sont prêts pour la remise des clés.</p>
+              <p class="lead">Après des travaux de construction ou de rénovation, nous remettons vos locaux en état : poussières et résidus de chantier éliminés, sols, vitres et sanitaires nettoyés, finitions soignées.</p>
+              <div class="more" id="more-5"><div><p>Vos espaces sont prêts pour la remise des clés.</p></div></div>
+              <button type="button" class="more-toggle" aria-expanded="false" aria-controls="more-5" aria-label="Afficher la suite : Nettoyage de fin de chantier"><span aria-hidden="true">+</span></button>
             </div>
           </article>
           <article class="fade-in">
-            <div class="service-card">
+            <div class="service-card" data-photo="specifiques">
               <h3>Nettoyages spécifiques</h3>
-              <p>Remises en état après sinistre, nettoyages de fin de bail, vitres difficiles d’accès. Nous assurons aussi l’évacuation et le débarras de matériel, de mobilier, d’appartements et de locaux, ainsi que le tri et l’évacuation d’archives et d’encombrants, lors d’un déménagement, d’une libération de locaux ou d’une remise en état.</p>
-              <p>Notre objectif : une solution complète, efficace et adaptée à vos besoins.</p>
+              <p class="lead">Remises en état après sinistre, nettoyages de fin de bail, vitres difficiles d’accès.</p>
+              <div class="more" id="more-6"><div><p>Nous assurons aussi l’évacuation et le débarras de matériel, de mobilier, d’appartements et de locaux, ainsi que le tri et l’évacuation d’archives et d’encombrants, lors d’un déménagement, d’une libération de locaux ou d’une remise en état.</p><p>Notre objectif : une solution complète, efficace et adaptée à vos besoins.</p></div></div>
+              <button type="button" class="more-toggle" aria-expanded="false" aria-controls="more-6" aria-label="Afficher la suite : Nettoyages spécifiques"><span aria-hidden="true">+</span></button>
             </div>
           </article>
           <article class="fade-in lg:col-span-2 lg:w-[calc(50%-1rem)] lg:justify-self-center">
-            <div class="service-card">
+            <div class="service-card" data-photo="nacelle">
               <h3>Travaux avec nacelle</h3>
-              <p>Nettoyage en hauteur des façades, des vitrages, des enseignes et de diverses structures difficiles d’accès. Grâce à une nacelle adaptée aux contraintes du site, nous intervenons sur les zones élevées en veillant à la sécurité, à la qualité du travail et au respect des installations.</p>
+              <p class="lead">Nettoyage en hauteur des façades, des vitrages, des enseignes et de diverses structures difficiles d’accès.</p>
+              <div class="more" id="more-7"><div><p>Grâce à une nacelle adaptée aux contraintes du site, nous intervenons sur les zones élevées en veillant à la sécurité, à la qualité du travail et au respect des installations.</p></div></div>
+              <button type="button" class="more-toggle" aria-expanded="false" aria-controls="more-7" aria-label="Afficher la suite : Travaux avec nacelle"><span aria-hidden="true">+</span></button>
             </div>
           </article>
         </div>
@@ -141,6 +155,13 @@
           </figure>
           <figure class="fade-in gallery-frame aspect-[4/5] overflow-hidden">
             <img src="/assets/images/jardin-pergola.webp" width="1000" height="1500" loading="lazy" alt="Chemin de briques sous une pergola couverte de verdure" class="w-full h-full object-cover object-[50%_45%]">
+          </figure>
+          <figure class="scratch fade-in sm:col-span-3" id="scratch">
+            <img class="scratch-clean" src="/assets/images/realisations/cuisine-propre.webp" width="1200" height="800" loading="lazy" alt="Cuisine entièrement nettoyée, plans de travail et façades impeccables">
+            <img class="scratch-dirty" src="/assets/images/realisations/cuisine-sale.webp" width="1200" height="800" alt="" hidden>
+            <canvas class="scratch-canvas" role="img" aria-label="Cuisine très sale : grattez avec la souris pour faire apparaître la cuisine nettoyée"></canvas>
+            <span class="scratch-hint" aria-hidden="true">Grattez pour nettoyer</span>
+            <button type="button" class="scratch-btn">Voir le résultat</button>
           </figure>
         </div>
       </div>
@@ -231,10 +252,20 @@
     </section>
   </main>
 
+  <div class="logos-band">
+    <a href="https://sren.ch/" target="_blank" rel="noopener" class="logo-tile"><img src="/assets/images/logo-sren.png" width="175" height="64" alt="SREN – Solution Romande des Entreprises de Nettoyage"></a>
+    <span class="logo-tile logo-tile--round"><img src="/assets/images/logo-entreprise-formatrice.png" width="240" height="240" alt="Entreprise formatrice – Nous formons des pros"></span>
+  </div>
+
   <footer>
-    <a href="#top" class="brand"><img src="/assets/images/logo-400.webp" width="346" height="400" alt="">La Fourmi Balata</a>
-    <p>Entreprise affiliée à la SREN</p>
-    <p>© 1991–2026 La Fourmi Balata — Sion, Suisse. Tous droits réservés.</p>
+    <div class="footer-banner">
+      <a href="#top"><img src="/assets/images/banniere.webp" width="1600" height="408" loading="lazy" alt="La Fourmi Balata – L’entretien de vos intérieurs et de vos extérieurs. Industrie 10, 1950 Sion"></a>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-text">
+        <p>© 1991–2026 La Fourmi Balata — Sion, Suisse. Tous droits réservés.</p>
+      </div>
+    </div>
   </footer>
 
   <script type="module" src="./main.js"></script>
