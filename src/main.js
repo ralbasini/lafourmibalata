@@ -86,28 +86,38 @@ document.querySelectorAll('.more-toggle').forEach((btn) => {
   })
 })
 
-// ── Hero background: pearly water droplets, well spread (fixed pseudo-random layout so it never jumps)
-const dropsLayer = document.querySelector('.drops')
-if (dropsLayer) {
-  const box = dropsLayer.getBoundingClientRect()
+// ── Water droplets: pearly beads, well spread (fixed pseudo-random layouts so they never jump)
+function fillDrops (layer, { seed: s0, count, sizeScale = 1, inside = () => true }) {
+  const box = layer.getBoundingClientRect()
   const ratio = box.width ? box.height / box.width : 0.55 // height in "width units"
-  let seed = 11
+  let seed = s0
   const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
   const placed = []
-  const target = Math.min(700, Math.round(360 * ratio / 0.55))
+  const target = count(ratio)
   for (let attempt = 0; attempt < 30000 && placed.length < target; attempt++) {
     const x = rand() * 100
     const y = rand() * ratio * 100
-    const size = 0.35 + Math.pow(rand(), 3) * 1.25 // % of the width: mostly tiny beads, a few bigger ones
-    if (!placed.every((p) => Math.hypot(p.x - x, p.y - y) > (p.size + size) / 2 + 0.7)) continue
+    const size = (0.35 + Math.pow(rand(), 3) * 1.25) * sizeScale // % of the width: mostly tiny, a few bigger
+    if (!inside(x, y, ratio)) continue
+    if (!placed.every((p) => Math.hypot(p.x - x, p.y - y) > (p.size + size) / 2 + 0.7 * sizeScale)) continue
     placed.push({ x, y, size })
     const d = document.createElement('span')
     d.className = 'drop'
     d.style.left = `${x.toFixed(2)}%`
     d.style.top = `${(y / ratio).toFixed(2)}%`
     d.style.width = `${size.toFixed(2)}%`
-    dropsLayer.appendChild(d)
+    layer.appendChild(d)
   }
+}
+const heroDrops = document.querySelector('.hero-bg > .drops')
+if (heroDrops) fillDrops(heroDrops, { seed: 11, count: (r) => Math.min(700, Math.round(360 * r / 0.55)) })
+// on the logo: same bead size in pixels (the logo box is about 3.6x narrower than the hero), only inside the round badge
+const logoDrops = document.querySelector('.drops--logo')
+if (logoDrops) {
+  fillDrops(logoDrops, {
+    seed: 23, sizeScale: 3.2, count: () => 140,
+    inside: (x, y, ratio) => Math.hypot(x - 55, (y - 58 * ratio) / 1) < 45
+  })
 }
 
 // ── Before/after kitchen: scratch the dirty photo to reveal the clean one
